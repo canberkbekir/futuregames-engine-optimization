@@ -10,7 +10,7 @@ class Game
 {
 public:
 	Game(DotRenderer* aRenderer);
-	void Update(float aDeltaTime);
+	void Update(double aDeltaTime);
 	void CleanUp();
 private:
 	DotRenderer* renderer;
