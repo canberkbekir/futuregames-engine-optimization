@@ -101,6 +101,19 @@ void DotRenderer::RenderTexture(SDL_Texture* texture, const SDL_FRect* srcRect, 
 	}
 }
 
+void DotRenderer::DrawRectOutline(int x, int y, int width, int height)
+{
+	SDL_FPoint points[5] = {
+		{ (float)x,           (float)y },
+		{ (float)(x + width), (float)y },
+		{ (float)(x + width), (float)(y + height) },
+		{ (float)x,           (float)(y + height) },
+		{ (float)x,           (float)y } // close the loop
+	};
+
+	SDL_RenderLines(m_sdlRenderer, points, 5);
+}
+
 
 
 

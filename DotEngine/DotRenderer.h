@@ -19,6 +19,8 @@ public:
     void DrawCircle(int centerX, int centerY, int radius);
     void DrawFilledCircle(int centerX, int centerY, int radius);
     void RenderTexture(SDL_Texture* texture, const SDL_FRect* srcRect, const SDL_FRect* dstRect);
+    void DrawRectOutline(int x, int y, int width, int height);
+
 
 private:
     SDL_Renderer* m_sdlRenderer;

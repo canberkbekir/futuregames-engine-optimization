@@ -85,18 +85,41 @@ int main(int argc, char* args[])
 
 
 		// - FPS COUNTER -
-		std::string fpsText = "FPS: " + std::to_string(static_cast<int>(fps));
-		SDL_Surface* textSurface = TTF_RenderText_Solid(font, fpsText.c_str(), 0, { 255, 255, 255, 255 }); 
-		if (textSurface != nullptr)
 		{
-			SDL_Texture* textTexture = SDL_CreateTextureFromSurface(renderer->GetSDLRenderer(), textSurface);
-			if (textTexture != nullptr)
-			{
-				SDL_FRect renderQuad = { 0, 0, (float)textSurface->w, (float)textSurface->h }; 
-				renderer->RenderTexture(textTexture, nullptr, &renderQuad);
-				SDL_DestroyTexture(textTexture);
+			std::string fpsText = "FPS: " + std::to_string(int(fps));
+			SDL_Color white{255, 255, 255, 255};
+			SDL_Surface* surf = TTF_RenderText_Solid(font, fpsText.c_str(), 0, white);
+			if (surf) {
+				SDL_Texture* tex = SDL_CreateTextureFromSurface(renderer->GetSDLRenderer(), surf);
+				if (tex) {
+					SDL_FRect dst{ 0.f, 0.f, float(surf->w), float(surf->h) };
+					renderer->RenderTexture(tex, nullptr, &dst);
+					SDL_DestroyTexture(tex);
+				}
+				SDL_DestroySurface(surf);
 			}
-			SDL_DestroySurface(textSurface);
+		}
+
+		// 6f) Draw dot stats
+		{
+			int alive     = game->GetAliveCount();
+			int destroyed = game->GetTotalDestroyed();
+			std::string statsText =
+				  "Dots: "        + std::to_string(alive)
+				+ "   Destroyed: " + std::to_string(destroyed);
+
+			SDL_Color white{255, 255, 255, 255};
+			SDL_Surface* surf = TTF_RenderText_Solid(font, statsText.c_str(), 0, white);
+			if (surf) {
+				SDL_Texture* tex = SDL_CreateTextureFromSurface(renderer->GetSDLRenderer(), surf);
+				if (tex) {
+					// place it just below the FPS line
+					SDL_FRect dst{ 0.f, float(surf->h + 5), float(surf->w), float(surf->h) };
+					renderer->RenderTexture(tex, nullptr, &dst);
+					SDL_DestroyTexture(tex);
+				}
+				SDL_DestroySurface(surf);
+			}
 		}
 		// - FPS COUNTER -
 
